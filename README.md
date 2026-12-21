@@ -116,6 +116,8 @@ xxd -s 0x6e30 -l 4 "$DYLIB"   # 应为 3400 0014
 
 开发模式（`npm run dev` 或 `npm run electron:dev`）下 `app.isPackaged` 为 `false`，`wcdbCore.getDllPath()` 会优先从 `<源码仓库>/resources/wcdb/macos/universal/libwcdb_api.dylib` 加载，所以修复会生效。
 
+本机已用源码仓库的 Electron 直接加载该 dylib 验证：`InitProtection=0`、`wcdb_init=0`。
+
 注意事项：
 
 - 必须在源码仓库根目录启动（`resources` 路径按当前工作目录 / `app.getAppPath()` 解析）。
