@@ -1,0 +1,14 @@
+{
+  "name": "weflow-macos-fix",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WeFlow macOS 旧版修复：WCDB 到期补丁与语音导出 Silk 解码修复",
+  "type": "module",
+  "scripts": {
+    "patch-wcdb": "python3 scripts/patch-wcdb-expiry.py",
+    "patch-voice": "node scripts/patch-voice-export.mjs"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4"
+  }
+}
